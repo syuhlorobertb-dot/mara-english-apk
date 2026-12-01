@@ -1,0 +1,6 @@
+{
+  "name": "English–Mara Dictionary & Translator",
+  "description": "Verbatim English–Mara translator, vocabulary dictionary, literary archive, poetical Hlabie lexicon, grammar reference, and administrator word editor.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

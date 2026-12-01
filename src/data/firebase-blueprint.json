@@ -1,0 +1,484 @@
+{
+  "entities": {
+    "DictionaryEntry": {
+      "title": "DictionaryEntry",
+      "description": "Original English-Mara vocabulary record preserved verbatim from user source data.",
+      "type": "object",
+      "properties": {
+        "orderIndex": {
+          "type": "integer",
+          "description": "Preserves the exact original order of the entry."
+        },
+        "entryNumber": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Original entry numbering if present."
+        },
+        "english": {
+          "type": "string",
+          "maxLength": 2000,
+          "description": "Original English text preserved verbatim (may be empty if blank in source)."
+        },
+        "mara": {
+          "type": "string",
+          "maxLength": 2000,
+          "description": "Original Mara text preserved verbatim (may be empty if blank in source)."
+        },
+        "partOfSpeech": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Optional part of speech label if supplied."
+        },
+        "variants": {
+          "type": "string",
+          "maxLength": 2000,
+          "description": "Original spelling or regional variants preserved verbatim."
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 4000,
+          "description": "Original source notes or usage context."
+        },
+        "sourceDate": {
+          "type": "string",
+          "maxLength": 32,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "Source dataset date (2026-11-30)."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["approved", "pending", "draft"],
+          "description": "Publication workflow status."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update."
+        },
+        "createdBy": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Admin UID that created the record."
+        },
+        "updatedBy": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Admin UID that last updated the record."
+        }
+      },
+      "required": [
+        "orderIndex",
+        "entryNumber",
+        "english",
+        "mara",
+        "partOfSpeech",
+        "variants",
+        "notes",
+        "sourceDate",
+        "status",
+        "createdAt",
+        "updatedAt",
+        "createdBy",
+        "updatedBy"
+      ]
+    },
+    "LiteraryEntry": {
+      "title": "LiteraryEntry",
+      "description": "Original Mara Reih Machapa and Nopaw Biephoh literary and figurative language record.",
+      "type": "object",
+      "properties": {
+        "category": {
+          "type": "string",
+          "enum": ["Mara Reih Machâpa", "Nôpaw Biephôh"],
+          "description": "Original literary category."
+        },
+        "orderIndex": {
+          "type": "integer",
+          "description": "Preserves exact original source order."
+        },
+        "entryNumber": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Original entry numbering."
+        },
+        "maraText": {
+          "type": "string",
+          "maxLength": 4000,
+          "description": "Original Mara expression preserved verbatim."
+        },
+        "englishMeaning": {
+          "type": "string",
+          "maxLength": 4000,
+          "description": "Original English meaning preserved verbatim."
+        },
+        "variants": {
+          "type": "string",
+          "maxLength": 2000,
+          "description": "Original variants if supplied."
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 4000,
+          "description": "Original explanatory notes."
+        },
+        "sourceDate": {
+          "type": "string",
+          "maxLength": 32,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["approved", "pending", "draft"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "createdBy": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedBy": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        }
+      },
+      "required": [
+        "category",
+        "orderIndex",
+        "entryNumber",
+        "maraText",
+        "englishMeaning",
+        "variants",
+        "notes",
+        "sourceDate",
+        "status",
+        "createdAt",
+        "updatedAt",
+        "createdBy",
+        "updatedBy"
+      ]
+    },
+    "HlabieEntry": {
+      "title": "HlabieEntry",
+      "description": "Original Mara Hlabie poetical word and meaning record.",
+      "type": "object",
+      "properties": {
+        "orderIndex": {
+          "type": "integer"
+        },
+        "entryNumber": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "poeticalWord": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "standardMara": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "englishMeaning": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "variants": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "sourceDate": {
+          "type": "string",
+          "maxLength": 32,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["approved", "pending", "draft"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "createdBy": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedBy": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        }
+      },
+      "required": [
+        "orderIndex",
+        "entryNumber",
+        "poeticalWord",
+        "standardMara",
+        "englishMeaning",
+        "variants",
+        "notes",
+        "sourceDate",
+        "status",
+        "createdAt",
+        "updatedAt",
+        "createdBy",
+        "updatedBy"
+      ]
+    },
+    "GrammarEntry": {
+      "title": "GrammarEntry",
+      "description": "Original Mara Grammar material record.",
+      "type": "object",
+      "properties": {
+        "orderIndex": {
+          "type": "integer"
+        },
+        "sectionNumber": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "content": {
+          "type": "string",
+          "maxLength": 20000
+        },
+        "examples": {
+          "type": "string",
+          "maxLength": 10000
+        },
+        "sourceDate": {
+          "type": "string",
+          "maxLength": 32,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["approved", "pending", "draft"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "createdBy": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedBy": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        }
+      },
+      "required": [
+        "orderIndex",
+        "sectionNumber",
+        "title",
+        "content",
+        "examples",
+        "sourceDate",
+        "status",
+        "createdAt",
+        "updatedAt",
+        "createdBy",
+        "updatedBy"
+      ]
+    },
+    "SyncMetadata": {
+      "title": "SyncMetadata",
+      "description": "Vocabulary synchronization status and record counts.",
+      "type": "object",
+      "properties": {
+        "sourceDate": {
+          "type": "string",
+          "maxLength": 32,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "datasetLabel": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "dictionaryCount": {
+          "type": "integer"
+        },
+        "literaryCount": {
+          "type": "integer"
+        },
+        "hlabieCount": {
+          "type": "integer"
+        },
+        "grammarCount": {
+          "type": "integer"
+        },
+        "totalApprovedCount": {
+          "type": "integer"
+        },
+        "lastSyncedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedBy": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        }
+      },
+      "required": [
+        "sourceDate",
+        "datasetLabel",
+        "dictionaryCount",
+        "literaryCount",
+        "hlabieCount",
+        "grammarCount",
+        "totalApprovedCount",
+        "lastSyncedAt",
+        "updatedBy"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized administrator registry.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "maxLength": 320
+        },
+        "grantedBy": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "grantedBy", "createdAt"]
+    },
+    "UserFavorite": {
+      "title": "UserFavorite",
+      "description": "User-saved favorite word or phrase.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "targetId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "section": {
+          "type": "string",
+          "enum": ["dictionary", "literary", "hlabie", "grammar"]
+        },
+        "primaryText": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "secondaryText": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "targetId", "section", "primaryText", "secondaryText", "createdAt"]
+    },
+    "UserSearchHistory": {
+      "title": "UserSearchHistory",
+      "description": "User search history entry.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "query": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "direction": {
+          "type": "string",
+          "enum": ["en-to-mara", "mara-to-en", "all"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "query", "direction", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/dictionaryEntries/{entryId}": {
+      "schema": { "$ref": "#/entities/DictionaryEntry" },
+      "description": "Approved and editable English-Mara dictionary entries."
+    },
+    "/literaryEntries/{entryId}": {
+      "schema": { "$ref": "#/entities/LiteraryEntry" },
+      "description": "Mara Reih Machapa and Nopaw Biephoh materials."
+    },
+    "/hlabieEntries/{entryId}": {
+      "schema": { "$ref": "#/entities/HlabieEntry" },
+      "description": "Mara Hlabie poetical words and meanings."
+    },
+    "/grammarEntries/{entryId}": {
+      "schema": { "$ref": "#/entities/GrammarEntry" },
+      "description": "Original Mara Grammar materials."
+    },
+    "/syncMetadata/{docId}": {
+      "schema": { "$ref": "#/entities/SyncMetadata" },
+      "description": "Vocabulary synchronization metadata and counts."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Authorized administrator role records."
+    },
+    "/users/{userId}/favorites/{favId}": {
+      "schema": { "$ref": "#/entities/UserFavorite" },
+      "description": "Private user favorites."
+    },
+    "/users/{userId}/searchHistory/{historyId}": {
+      "schema": { "$ref": "#/entities/UserSearchHistory" },
+      "description": "Private user search history."
+    }
+  }
+}
