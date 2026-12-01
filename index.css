@@ -1,0 +1,72 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.app-canvas {
+  background-color: #EEF3F8;
+  background-image:
+    radial-gradient(840px 420px at 15% -5%, rgba(20, 184, 166, 0.08), transparent 65%),
+    radial-gradient(640px 360px at 90% 10%, rgba(14, 165, 233, 0.06), transparent 60%);
+}
+
+.dark .app-canvas {
+  background-color: #071522;
+  background-image:
+    radial-gradient(880px 480px at 20% -8%, rgba(20, 184, 166, 0.12), transparent 65%),
+    radial-gradient(700px 420px at 88% 8%, rgba(13, 148, 136, 0.08), transparent 60%);
+}
+
+.navy-card {
+  background-color: #FFFFFF;
+  border: 1px solid #D8E2EC;
+  box-shadow: 0 10px 28px -16px rgba(7, 21, 34, 0.14);
+}
+
+.dark .navy-card {
+  background-color: #0D2136;
+  border: 1px solid #193450;
+  box-shadow: 0 14px 36px -18px rgba(0, 0, 0, 0.65);
+}
+
+.navy-card-elevated {
+  background-color: #FFFFFF;
+  border: 1px solid #CBD8E6;
+  box-shadow: 0 16px 36px -18px rgba(7, 21, 34, 0.18);
+}
+
+.dark .navy-card-elevated {
+  background-color: #0B1D30;
+  border: 1px solid #1C3A57;
+  box-shadow: 0 20px 44px -20px rgba(0, 0, 0, 0.72);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
