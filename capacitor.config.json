@@ -1,0 +1,6 @@
+{
+  "appId": "com.mara.englishapp",
+  "appName": "Mara Dictionary & Translator",
+  "webDir": "dist",
+  "bundledWebRuntime": false
+}
